@@ -1,33 +1,33 @@
 class Solution {
 public:
-    bool helper(vector<vector<int>>& graph, vector<int> &colors, int start) {
-        queue<int> q;
-        int node;
-        q.push(start);
-        colors[start] = 0;
-        while (!q.empty()) {
-            node = q.front();
-            q.pop();
-            for (auto i:graph[node]) {
-                if (colors[i] == -1)
-                {
-                    colors[i] = !colors[node];
-                    q.push(i);
-                }
-                if (colors[i] == colors[node])
-                return 0;
+    bool helper(vector<vector<int>> &graph, int node, int c, vector<int> &color, vector<bool> &visted) {
+        if (visted[node])
+        return false;
+        visted[node] = true;
+        color[node] = c;
+        for (auto i:graph[node]) {
+            if (color[i] == -1)
+            {
+                if (!helper(graph, i, 1 - c, color, visted))
+                return false;
             }
+            else if (color[i] == c)
+            return false;
         }
-        return 1;
+        return true;
     }
     bool isBipartite(vector<vector<int>>& graph) {
-        queue<int> q;
-        int n = graph.size(), node, ans = true;;
-        vector<int> colors(n, -1);
-        for (int i = 0; i < n; i++) {
-            if (colors[i] == -1)
-            ans = ans & helper(graph, colors, i);
+        int n = graph.size();
+        vector<int> color(n, -1);
+        vector<bool> visted(n, false);
+        for (int i = 0; i < n; i++)
+        {
+            if (!visted[i])
+            {
+                if (!helper(graph, i, 0, color, visted))
+                return false;
+            }
         }
-        return ans;
+        return true;
     }
 };
