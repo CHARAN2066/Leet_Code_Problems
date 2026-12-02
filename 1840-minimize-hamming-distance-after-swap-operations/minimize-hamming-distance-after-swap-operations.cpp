@@ -26,7 +26,7 @@ public:
                 id.clear();
                 helper(adj, source, i, visted, id);
                 for (auto j:id) {
-                    cout<<j<<" ";
+                    // cout<<j<<" ";
                     mp[source[j]]++;
                 }
                 for (auto j:id) {
