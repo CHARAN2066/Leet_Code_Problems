@@ -1,55 +1,53 @@
 class Solution {
 public:
-    map<string, bool> isThere;
-    double bfs(map<string, vector<pair<string, double>>> &adj, map<string, bool> &visted, string src, string des ) {
-        double pr = 1, path;
-        string temp;
-        if (!isThere[src] || !isThere[des])
-        return -1;
-        if (src == des)
-        return pr;
-        queue<pair<string, double>> q;
-        q.push({src, 1});
-        while (!q.empty()) {
-            temp = q.front().first;
-            path = q.front().second;
-            // cout<<path<<endl;
-            q.pop();
-            if (temp == des) {
-                return path;
-            }
-            visted[temp] = true;
-            // cout<<endl<<temp<<endl;
-            for (auto i:adj[temp]) {
-                // cout<<i.first<<" ";
-                if (!visted[i.first]) {
-                    // cout<<temp<<" "<<i.first<<endl;
-                    q.push({i.first, path * i.second});
-                }
-            }
-        }
-        return -1;
-    }
-     vector<double> calcEquation(vector<vector<string>>& equations, vector<double>& values, vector<vector<string>>& queries) {
-        map<string, vector<pair<string, double>>> adj;
-        // map<string, bool> isThere;
+    vector<double> calcEquation(vector<vector<string>>& equations, vector<double>& values, vector<vector<string>>& queries) {
+        map<string, vector<pair<string, double>>> mp;
         int n = equations.size();
         for (int i = 0; i < n; i++) {
-            isThere[equations[i][0]] = true;
-            isThere[equations[i][1]] = true;
-            adj[equations[i][0]].push_back({equations[i][1], values[i]});
-            adj[equations[i][1]].push_back({equations[i][0], (static_cast<double>(1) / values[i])});
+            mp[equations[i][0]].push_back({equations[i][1], values[i]});
+            mp[equations[i][1]].push_back({equations[i][0], 1 / values[i]});
         }
-        // cout<<adj.find("a");
-        vector<double> ans;
-        // for (auto i:adj["b"])
-        // cout<<i.first<<" "<<i.second<<endl;
-        double res;
+        queue<pair<string, double>> q;
+        map<string, bool> visted;
+        vector<double> res;
+        string temp;
+        string a, b;
+        double ans;
+        bool flag = false;
         for (auto i:queries) {
-            map<string, bool> visted;
-            res = bfs(adj, visted, i[0], i[1]);
-            ans.push_back(res);
+            a = i[0];
+            b = i[1];
+            if (mp.find(a) == mp.end() || mp.find(b) == mp.end()) {
+                res.push_back(-1);
+                continue;
+            }
+            while (!q.empty()) {
+                q.pop();
+            }
+            q.push({a, 1});
+            visted.clear();
+            flag = false;
+            while (!q.empty()) {
+                temp = q.front().first;
+                ans = q.front().second;
+                if (temp == b) {
+                    flag = true;
+                    res.push_back(ans);
+                    break;
+                }
+                q.pop();
+                for (auto j:mp[temp]) {
+                    if (!visted[j.first]) {
+                        visted[j.first] = true;
+                        q.push({j.first, ans * j.second});
+                    }
+                }
+            }
+            if(!flag) {
+                res.push_back(-1);
+            }
         }
-        return ans;
+        return res;
+        
     }
 };
