@@ -25,11 +25,11 @@ public:
                 }
             }
         }
-        for (auto i:island_size) {
-            for (auto j:i)
-            cout<<j<<" ";
-            cout<<endl;
-        }
+        // for (auto i:island_size) {
+        //     for (auto j:i)
+        //     cout<<j<<" ";
+        //     cout<<endl;
+        // }
         int ans = 0, t;
         for (auto i:mp) {
             ans = max(ans, i.second);
