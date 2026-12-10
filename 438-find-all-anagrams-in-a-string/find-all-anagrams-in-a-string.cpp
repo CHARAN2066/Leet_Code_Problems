@@ -2,7 +2,7 @@ class Solution {
 public:
     vector<int> findAnagrams(string s, string p) {
         int k = p.size();
-        map<char, int> mp, c;
+        unordered_map<char, int> mp, c;
         vector<int> ans;
         int n = s.size();
         for (auto i:p) {
