@@ -18,7 +18,7 @@ public:
         int s = 0, k = 4;
         for (int x : nums) s += x;
         if (s % k != 0) return false;
-        sort(nums.rbegin(), nums.rend());
+        // sort(nums.rbegin(), nums.rend());
         return helper(nums, 0, s / k, 0, k, 0);
     }
 };
