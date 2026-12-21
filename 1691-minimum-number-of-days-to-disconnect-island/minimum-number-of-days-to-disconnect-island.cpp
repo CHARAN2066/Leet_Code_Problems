@@ -44,6 +44,18 @@ public:
 
     int minDays(vector<vector<int>>& grid) {
         int n = grid.size(), m = grid[0].size();
+        int c_o = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (grid[i][j] == 1) {
+                    c_o++;
+                }
+            }
+        }
+        if (c_o == 0)
+        return 0;
+        if (c_o == 1)
+        return 1;
         timer.resize(n, vector<int>(m, -1));
         low.resize(n, vector<int>(m));
         art.resize(n, vector<bool> (m, false));
@@ -60,18 +72,7 @@ public:
             if (flag )
             break;
         }
-        int c_o = 0;
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-                if (grid[i][j] == 1) {
-                    c_o++;
-                }
-            }
-        }
-        if (c_o == 0)
-        return 0;
-        if (c_o == 1)
-        return 1;
+        
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
                 if (grid[i][j] == 1) {
