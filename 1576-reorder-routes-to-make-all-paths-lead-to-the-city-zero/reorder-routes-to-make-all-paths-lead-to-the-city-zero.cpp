@@ -1,6 +1,6 @@
 class Solution {
 public:
-    map<pair<int, int>, bool> mp;
+    set<pair<int, int>> mp;
     int ans = 0;
     vector<bool> dp;
     bool dfs(vector<vector<int>> &adj, int curr, int parent) {
@@ -15,9 +15,9 @@ public:
             continue;
             b = dfs(adj, i, curr);
             if (b) {
-                if (!mp[{curr, i}])
+                if (mp.find({curr, i}) == mp.end())
                 {
-                    mp[{curr, i}] = true;
+                    mp.insert({curr, i});
                     ans++;
                 }
             }
@@ -32,7 +32,7 @@ public:
         dp.resize(n, false);
         vector<int> degree(n, 0);
         for (auto i:edges) {
-            mp[{i[0], i[1]}] = true;
+            mp.insert({i[0], i[1]});
             adj[i[0]].push_back(i[1]);
             adj[i[1]].push_back(i[0]);
             degree[i[0]]++;
