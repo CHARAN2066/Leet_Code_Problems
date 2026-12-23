@@ -1,7 +1,7 @@
 class Solution {
 public:
     int a = 0;
-    long long helper(string &s, int n) {
+    long long helper(string &s, int &n) {
         // int a = i;
         long long ans = 0, temp = 0, l;
         bool flag = true;
