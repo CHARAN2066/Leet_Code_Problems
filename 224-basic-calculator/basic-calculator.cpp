@@ -14,7 +14,7 @@ public:
                 ans += l;
                 else 
                 ans -= l;
-                cout<<l<<endl;
+                // cout<<l<<endl;
                 continue;
             }
             else if (s[a] == ')') {
