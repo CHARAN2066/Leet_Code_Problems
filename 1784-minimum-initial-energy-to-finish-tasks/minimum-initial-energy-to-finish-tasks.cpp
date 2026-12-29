@@ -26,7 +26,7 @@ public:
         cout<<fun(10, tasks)<<endl;
         while (l <= r) {
             mid = (l + r) / 2;
-            cout<<l<<" "<<r<<" "<<mid<<endl;
+            // cout<<l<<" "<<r<<" "<<mid<<endl;
             if (fun(mid, tasks)) {
                 ans = mid;
                 r = mid - 1;
