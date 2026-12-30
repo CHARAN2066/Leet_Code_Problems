@@ -32,7 +32,7 @@ public:
         idx++;
         int ans = 0;
         while (idx >= 1) {
-            cout<<idx<<endl;
+            // cout<<idx<<endl;
             ans += bit[idx];
             idx = idx - (idx & -idx);
         }
